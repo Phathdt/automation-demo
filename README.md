@@ -1,73 +1,129 @@
-# React + TypeScript + Vite
+# Automation Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript demo project showcasing E2E testing with Cucumber.js and Selenium WebDriver.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Category | Technology |
+|----------|------------|
+| **Frontend** | React 19, TypeScript, Vite |
+| **Styling** | Tailwind CSS v4, Shadcn UI |
+| **Forms** | React Hook Form, Zod validation |
+| **E2E Testing** | Cucumber.js, Selenium WebDriver, Chai |
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User registration form with validation
+- Email, name, age fields with Zod schema validation
+- Terms & conditions checkbox
+- Reset button functionality
+- Toast notifications (Sonner)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Install dependencies
+yarn install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Start development server
+yarn dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Build for production
+yarn build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## E2E Testing
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Chrome browser installed
+- Development server running (`yarn dev`)
+
+### Run Tests
+
+```bash
+# All tests (parallel - 4 workers)
+yarn test:e2e
+
+# Smoke tests only
+yarn test:e2e:smoke
+
+# With visible browser (sequential)
+yarn test:e2e:headed
+
+# Generate HTML report
+yarn test:e2e:report
 ```
+
+### Test Structure
+
+```
+test/
+├── features/                    # Gherkin feature files
+│   ├── user-form.feature        # Core form tests
+│   └── user-form-extended.feature  # Extended tests
+├── step-definitions/            # Step implementations
+│   ├── user-form.steps.ts
+│   └── user-form-extended.steps.ts
+├── support/                     # Test infrastructure
+│   ├── world.ts                 # WebDriver setup
+│   └── hooks.ts                 # Before/After hooks
+├── pages/                       # Page Object Model
+│   └── user-form.page.ts
+└── reports/                     # Generated reports
+```
+
+### Test Coverage
+
+| Tag | Scenarios | Description |
+|-----|-----------|-------------|
+| @smoke | 2 | Critical path tests |
+| @email | 9 | Email validation |
+| @terms | 3 | Checkbox validation |
+| @reset | 3 | Reset functionality |
+| @validation | 3 | Form validation |
+| @negative | 1 | Error scenarios |
+| @ui | 2 | UI verification |
+
+### Performance
+
+| Mode | Time | Workers |
+|------|------|---------|
+| Sequential | ~2m 30s | 1 |
+| Parallel | ~43s | 4 |
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── ui/                      # Shadcn UI components
+│   │   ├── button.tsx
+│   │   ├── checkbox.tsx
+│   │   ├── form.tsx
+│   │   ├── input.tsx
+│   │   ├── label.tsx
+│   │   └── sonner.tsx
+│   └── user-form.tsx            # Main form component
+├── lib/
+│   └── utils.ts                 # Utility functions
+├── App.tsx
+├── main.tsx
+└── index.css                    # Tailwind styles
+```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `yarn dev` | Start dev server |
+| `yarn build` | Build for production |
+| `yarn lint` | Run ESLint |
+| `yarn test:e2e` | Run E2E tests (parallel) |
+| `yarn test:e2e:headed` | Run tests with visible browser |
+| `yarn test:e2e:smoke` | Run smoke tests only |
+| `yarn test:e2e:report` | Generate HTML report |
+
+## License
+
+MIT
