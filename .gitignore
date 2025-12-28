@@ -25,6 +25,10 @@ dist-ssr
 
 
 .claude/
-.claude_sesions/
+.claude_sessions
 plans/
+
+# Test reports
+test/reports/*
+!test/reports/.gitkeep
 
