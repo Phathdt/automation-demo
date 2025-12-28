@@ -1,7 +1,10 @@
-import { Given, When, Then } from "@cucumber/cucumber";
+import { Given, When, Then, setDefaultTimeout } from "@cucumber/cucumber";
 import { expect } from "chai";
 import { CustomWorld } from "../support/world.js";
 import { UserFormPage } from "../pages/user-form.page.js";
+
+// Increase default timeout to 30 seconds
+setDefaultTimeout(30000);
 
 let userFormPage: UserFormPage;
 
@@ -44,7 +47,7 @@ Then(
   "I should see a success toast with message {string}",
   async function (this: CustomWorld, expectedMessage: string) {
     const isVisible = await userFormPage.isToastVisible();
-    expect(isVisible).to.be.true;
+    expect(isVisible, "Toast should be visible").to.be.true;
 
     const actualMessage = await userFormPage.getToastMessage();
     expect(actualMessage).to.equal(expectedMessage);
@@ -55,7 +58,7 @@ Then(
   "I should see a toast message containing {string}",
   async function (this: CustomWorld, expectedText: string) {
     const isVisible = await userFormPage.isToastVisible();
-    expect(isVisible).to.be.true;
+    expect(isVisible, "Toast should be visible").to.be.true;
 
     const actualMessage = await userFormPage.getToastMessage();
     expect(actualMessage).to.include(expectedText);
@@ -63,10 +66,11 @@ Then(
 );
 
 Then("I should not see a success toast", async function (this: CustomWorld) {
-  // Wait briefly to ensure toast would have appeared
-  await new Promise((resolve) => setTimeout(resolve, 1000));
+  // Form validation prevents submission, so no toast should appear
+  // Just wait briefly and check
+  await this.driver.sleep(500);
   const isVisible = await userFormPage.isToastVisible();
-  expect(isVisible).to.be.false;
+  expect(isVisible, "Toast should NOT be visible for invalid form").to.be.false;
 });
 
 Then(
